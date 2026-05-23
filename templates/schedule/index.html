@@ -1,0 +1,271 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание Тренировок | Бойцовский Клуб</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+        :root {
+            --bg-color: #0a0a0a;
+            --accent-color: #e50914; /* Red accent */
+            --accent-hover: #ff0f1f;
+            --card-bg: rgba(25, 25, 25, 0.6);
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            background-image: radial-gradient(circle at top, #1a0000, #0a0a0a);
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 1rem;
+            border-bottom: 2px solid var(--accent-color);
+            background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(10,10,10,1) 100%);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            text-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+        }
+
+        header h1 span {
+            color: var(--accent-color);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .day-section {
+            margin-bottom: 3rem;
+        }
+
+        .day-title {
+            font-size: 2rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 1rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 5px rgba(229, 9, 20, 0.3);
+        }
+
+        .sessions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .session-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(229, 9, 20, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .session-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .session-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(229, 9, 20, 0.4);
+            border-color: rgba(229, 9, 20, 0.8);
+        }
+
+        .session-card:hover::before {
+            width: 8px;
+        }
+
+        .session-time {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .session-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .session-instructor {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .session-desc {
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px dashed rgba(255,255,255,0.2);
+        }
+
+        .pricing-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1px solid rgba(229, 9, 20, 0.4);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            gap: 2rem;
+        }
+
+        .pricing-details {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .pricing-title {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 5px rgba(229, 9, 20, 0.3);
+        }
+
+        .price-item {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed rgba(255,255,255,0.2);
+            padding-bottom: 0.5rem;
+            max-width: 500px;
+        }
+
+        .muscle-man-img {
+            max-width: 300px;
+            height: auto;
+            border-radius: 12px;
+            filter: drop-shadow(0 0 20px rgba(229, 9, 20, 0.5));
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(229, 9, 20, 0.5)); }
+            100% { transform: scale(1.02); filter: drop-shadow(0 0 25px rgba(229, 9, 20, 0.8)); }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .day-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Albert's <span>Gym</span></h1>
+        <p>Спортзал Альберта Петрова</p>
+    </header>
+
+    <div class="container">
+        <div class="pricing-section">
+            <div class="pricing-details">
+                <h2 class="pricing-title">Цены на услуги</h2>
+                <div class="price-item">
+                    <span>Абонемент на месяц:</span>
+                    <strong>1000 грн</strong>
+                </div>
+                <div class="price-item">
+                    <span>Разовая тренировка:</span>
+                    <strong>200 грн</strong>
+                </div>
+                <div class="price-item">
+                    <span>Индивидуальная с тренером:</span>
+                    <strong>350 грн</strong>
+                </div>
+            </div>
+            <img src="{% static 'schedule/boys.jpg' %}" alt="Тренеры" class="muscle-man-img">
+        </div>
+        {% if schedule %}
+            {% for day, sessions in schedule.items %}
+                <div class="day-section">
+                    <h2 class="day-title">{{ day }}</h2>
+                    <div class="sessions-grid">
+                        {% for session in sessions %}
+                            <div class="session-card">
+                                <div class="session-time">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    {{ session.start_time|time:"H:i" }} - {{ session.end_time|time:"H:i" }}
+                                </div>
+                                <h3 class="session-title">{{ session.title }}</h3>
+                                <div class="session-instructor">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                    Тренер: {{ session.instructor }}
+                                </div>
+                                {% if session.description %}
+                                    <div class="session-desc">{{ session.description }}</div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-data">
+                <p>Расписание пока пусто.</p>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
