@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | Albert's Gym</title>
+    <link rel="icon" type="image/png" href="{% static 'schedule/favicon.png' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Teko:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FFFFFF;
+            --bg-card: #F4F4F5;
+            --accent-color: #2563EB;
+            --accent-glow: rgba(37, 99, 235, 0.3);
+            --text-main: #111827;
+            --text-muted: #6B7280;
+            --font-body: 'Outfit', sans-serif;
+            --font-heading: 'Teko', sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .auth-container {
+            background: var(--bg-color);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .logo { width: 100px; margin-bottom: 1.5rem; }
+        h1 { font-family: var(--font-heading); font-size: 3rem; text-transform: uppercase; margin-bottom: 2rem; line-height: 1; }
+        .form-group { margin-bottom: 1.5rem; text-align: left; }
+        label { display: block; font-weight: 500; margin-bottom: 0.5rem; color: var(--text-muted); }
+        input[type="text"], input[type="password"] {
+            width: 100%; padding: 0.8rem 1rem;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        input[type="text"]:focus, input[type="password"]:focus {
+            outline: none; border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        .btn {
+            display: inline-block; width: 100%;
+            background-color: var(--accent-color);
+            color: #fff;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            padding: 0.8rem;
+            border: none; border-radius: 8px;
+            cursor: pointer; transition: all 0.3s ease;
+            margin-top: 1rem; letter-spacing: 1px;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px var(--accent-glow); }
+        .links { margin-top: 1.5rem; font-size: 0.95rem; }
+        .links a { color: var(--accent-color); text-decoration: none; font-weight: 500; }
+        .links a:hover { text-decoration: underline; }
+        .errorlist { color: #ef4444; list-style: none; text-align: left; margin-bottom: 1rem; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <a href="{% url 'schedule_home' %}"><img src="{% static 'schedule/logo.png' %}" alt="Logo" class="logo"></a>
+        <h1>С возвращением</h1>
+        <form method="post">
+            {% csrf_token %}
+            {% if form.errors %}
+                <ul class="errorlist"><li>Неверный логин или пароль.</li></ul>
+            {% endif %}
+            <div class="form-group">
+                <label for="id_username">Логин</label>
+                <input type="text" name="username" id="id_username" required>
+            </div>
+            <div class="form-group">
+                <label for="id_password">Пароль</label>
+                <input type="password" name="password" id="id_password" required>
+            </div>
+            <button type="submit" class="btn">Войти</button>
+            <input type="hidden" name="next" value="{{ next|default:'/' }}">
+        </form>
+        <div class="links">
+            Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a>
+        </div>
+    </div>
+</body>
+</html>
